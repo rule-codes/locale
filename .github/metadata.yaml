@@ -1,0 +1,7 @@
+description: "A locale: an ISO 639 language, an optional ISO 15924 script and an optional ISO 3166 region, read from and written as a BCP 47 tag."
+topics:
+  - locale
+  - internationalization
+  - language-tags
+homepage: "https://rule.codes"
+layer: compositions
