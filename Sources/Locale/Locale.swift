@@ -87,20 +87,6 @@ extension Locale {
         self.script = tag.script
         self.region = region
     }
-
-    public func languageTag() throws(BCP47.Error) -> BCP47.Tag {
-        var tagString = language.description
-
-        if let script {
-            tagString += "-\(script.value)"
-        }
-
-        if let region {
-            tagString += "-\(region.value.uppercased())"
-        }
-
-        return try BCP47.Tag(tagString)
-    }
 }
 
 extension Locale: CustomStringConvertible {
@@ -137,11 +123,95 @@ extension Locale: Codable {
 extension Locale: ExpressibleByStringLiteral {
 
     public init(stringLiteral value: String) {
-        do {
-            let tag = try BCP47.Tag(value)
+        let tag: BCP47.Tag
+        do throws(BCP47.Error) {
+            tag = try BCP47.Tag(value)
+        } catch {
+            preconditionFailure("Invalid locale string literal \"\(value)\": \(error)")
+        }
+        do throws(Locale.Error) {
             try self.init(tag)
         } catch {
             preconditionFailure("Invalid locale string literal \"\(value)\": \(error)")
         }
     }
+}
+
+extension Locale {
+
+    public static let en = Locale(language: .en)
+
+    public static let es = Locale(language: .es)
+
+    public static let fr = Locale(language: .fr)
+
+    public static let de = Locale(language: .de)
+
+    public static let it = Locale(language: .it)
+
+    public static let pt = Locale(language: .pt)
+
+    public static let nl = Locale(language: .nl)
+
+    public static let ru = Locale(language: .ru)
+
+    public static let zh = Locale(language: .zh)
+
+    public static let ja = Locale(language: .ja)
+
+    public static let ko = Locale(language: .ko)
+
+    public static let ar = Locale(language: .ar)
+
+    public static let hi = Locale(language: .hi)
+
+    public static let pl = Locale(language: .pl)
+
+    public static let tr = Locale(language: .tr)
+
+    public static let vi = Locale(language: .vi)
+
+    public static let th = Locale(language: .th)
+
+    public static let sv = Locale(language: .sv)
+
+    public static let da = Locale(language: .da)
+
+    public static let no = Locale(language: .no)
+
+    public static let fi = Locale(language: .fi)
+
+    public static let el = Locale(language: .el)
+
+    public static let he = Locale(language: .he)
+
+    public static let id = Locale(language: .id)
+
+    public static let ms = Locale(language: .ms)
+
+    public static let cs = Locale(language: .cs)
+
+    public static let ro = Locale(language: .ro)
+
+    public static let hu = Locale(language: .hu)
+
+    public static let uk = Locale(language: .uk)
+
+    public static let ca = Locale(language: .ca)
+
+    public static let hr = Locale(language: .hr)
+
+    public static let sk = Locale(language: .sk)
+
+    public static let bg = Locale(language: .bg)
+
+    public static let sr = Locale(language: .sr)
+
+    public static let sl = Locale(language: .sl)
+
+    public static let lt = Locale(language: .lt)
+
+    public static let lv = Locale(language: .lv)
+
+    public static let et = Locale(language: .et)
 }

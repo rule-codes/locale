@@ -1,10 +1,9 @@
+import Locale
 import Testing
 
 import struct Foundation.Data
 import class Foundation.JSONDecoder
 import class Foundation.JSONEncoder
-
-import Locale
 
 enum `Locale Tests` {}
 
@@ -24,7 +23,7 @@ extension `Locale Tests` {
         @Test
         func `a locale round trips through its language tag`() throws {
             let locale: Locale = "zh-Hans-CN"
-            #expect(try Locale(locale.languageTag()) == locale)
+            #expect(try Locale(BCP47.Tag(locale)) == locale)
         }
 
         @Test
