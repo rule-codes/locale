@@ -24,7 +24,7 @@ let package = Package(
         .target(
             name: "Locale",
             dependencies: [
-                .product(name: "BCP 47", package: "ietf-bcp-47"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "ISO 639", package: "iso-639"),
                 .product(name: "ISO 3166", package: "iso-3166"),
                 .product(name: "ISO 15924", package: "iso-15924"),

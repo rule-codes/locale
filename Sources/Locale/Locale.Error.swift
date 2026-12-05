@@ -1,4 +1,4 @@
-import BCP_47
+import IETF_BCP_47
 import ISO_639
 
 extension Locale {
@@ -19,7 +19,7 @@ extension Locale {
         case unsupportedVariants([String])
 
         /// The tag has extensions, such as `u-ca-gregory`.
-        case unsupportedExtensions([BCP47.Tag.Extension])
+        case unsupportedExtensions([IETF.BCP.`47`.Tag.Extension])
 
         /// The tag has private use subtags, such as `x-private`.
         case unsupportedPrivateUse([String])

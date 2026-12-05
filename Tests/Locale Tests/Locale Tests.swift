@@ -23,7 +23,7 @@ extension `Locale Tests` {
         @Test
         func `a locale round trips through its language tag`() throws {
             let locale: Locale = "zh-Hans-CN"
-            #expect(try Locale(BCP47.Tag(locale)) == locale)
+            #expect(try Locale(IETF.BCP.`47`.Tag(locale)) == locale)
         }
 
         @Test
@@ -36,31 +36,31 @@ extension `Locale Tests` {
 
         @Test
         func `a two and a three letter language code give the same locale`() throws {
-            #expect(try Locale(BCP47.Tag("en")) == Locale(BCP47.Tag("eng")))
+            #expect(try Locale(IETF.BCP.`47`.Tag("en")) == Locale(IETF.BCP.`47`.Tag("eng")))
             #expect(Locale(language: .en) == Locale.en)
         }
 
         @Test
         func `a numeric region is rejected instead of dropped`() throws {
-            let tag = try BCP47.Tag("es-419")
+            let tag = try IETF.BCP.`47`.Tag("es-419")
             #expect(throws: Locale.Error.unsupportedRegion("419")) { try Locale(tag) }
         }
 
         @Test(arguments: ["en-DG", "sq-XK"])
         func `a reserved region is rejected instead of dropped`(text: String) throws {
-            let tag = try BCP47.Tag(text)
+            let tag = try IETF.BCP.`47`.Tag(text)
             #expect(throws: Locale.Error.unsupportedRegion(String(text.suffix(2)))) { try Locale(tag) }
         }
 
         @Test
         func `variants are rejected instead of dropped`() throws {
-            let tag = try BCP47.Tag("de-DE-1901")
+            let tag = try IETF.BCP.`47`.Tag("de-DE-1901")
             #expect(throws: Locale.Error.unsupportedVariants(["1901"])) { try Locale(tag) }
         }
 
         @Test(arguments: ["en-US-u-ca-gregory", "en-x-private"])
         func `extensions and private use are rejected instead of dropped`(tag: String) throws {
-            let tag = try BCP47.Tag(tag)
+            let tag = try IETF.BCP.`47`.Tag(tag)
             #expect(throws: Locale.Error.self) { try Locale(tag) }
         }
 
