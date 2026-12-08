@@ -4,4 +4,4 @@ topics:
   - internationalization
   - language-tags
 homepage: "https://rule.codes"
-layer: compositions
+class: composition
