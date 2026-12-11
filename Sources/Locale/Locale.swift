@@ -3,7 +3,7 @@ import ISO_15924
 import ISO_3166
 import ISO_639
 
-public struct Locale: Sendable, Equatable, Hashable {
+@frozen public struct Locale: Sendable, Equatable, Hashable {
 
     public let language: ISO.`639`.LanguageCode
 
@@ -36,10 +36,6 @@ public struct Locale: Sendable, Equatable, Hashable {
 
 extension Locale {
 
-    /// Creates the locale a language tag names.
-    ///
-    /// Throws when the tag carries what a `Locale` cannot: a numeric region, variants, extensions or
-    /// private use subtags. Dropping them would name a different locale.
     public init(_ tag: IETF.BCP.`47`.Tag) throws(Locale.Error) {
 
         let language: ISO.`639`.LanguageCode
