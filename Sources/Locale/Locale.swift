@@ -102,19 +102,21 @@ extension Locale: CustomStringConvertible {
     }
 }
 
-extension Locale: Codable {
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
-        try container.encode(description)
-    }
+#if !hasFeature(Embedded)
+    extension Locale: Codable {
+        public func encode(to encoder: any Encoder) throws {
+            var container = encoder.singleValueContainer()
+            try container.encode(description)
+        }
 
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        let string = try container.decode(String.self)
-        let tag = try IETF.BCP.`47`.Tag(string)
-        try self.init(tag)
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.singleValueContainer()
+            let string = try container.decode(String.self)
+            let tag = try IETF.BCP.`47`.Tag(string)
+            try self.init(tag)
+        }
     }
-}
+#endif
 
 extension Locale: ExpressibleByStringLiteral {
 
