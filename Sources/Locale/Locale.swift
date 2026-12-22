@@ -3,7 +3,7 @@ import ISO_15924
 import ISO_3166
 import ISO_639
 
-@frozen public struct Locale: Sendable, Equatable, Hashable {
+@frozen public struct Locale: Equatable, Hashable {
 
     public let language: ISO.`639`.LanguageCode
 

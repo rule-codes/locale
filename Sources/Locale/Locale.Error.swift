@@ -3,7 +3,7 @@ import ISO_639
 
 extension Locale {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case language(ISO.`639`.Error)
 
@@ -16,3 +16,5 @@ extension Locale {
         case unsupportedPrivateUse([String])
     }
 }
+
+extension Locale.Error: Swift.Hashable {}

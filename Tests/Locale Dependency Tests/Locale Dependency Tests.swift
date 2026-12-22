@@ -1,5 +1,6 @@
 #if Dependency
     import Dependency_Test_Support
+    import Environment
     import Locale
     import Locale_Dependency
     import Testing
@@ -30,6 +31,14 @@
         }
 
         @Test
+        func `preview mode resolves English`() {
+            withDependencies(mode: .preview) {
+                #expect(Dependency(\.locale).wrappedValue == .en)
+                #expect(Dependency(\.preferredLocales).wrappedValue == [.en])
+            }
+        }
+
+        @Test
         func `an overriding locale is read`() {
             let locale = withDependencies {
                 $0.locale = .nl
@@ -47,6 +56,36 @@
                 Dependency(\.preferredLocales).wrappedValue
             }
             #expect(locales == [.fr, "pt-BR", .en])
+        }
+    }
+
+    extension Locale.Dependency {
+        @Suite(.serialized) struct Live {}
+    }
+
+    extension Locale.Dependency.Live {
+
+        @Test
+        func `the preferred locales are read from the environment, in order and once each`() throws {
+            try Environment.write("LANGUAGE", to: "nl_NL.UTF-8:C:POSIX::not a tag:fr@euro:nl_NL")
+            try Environment.write("LC_ALL", to: "fr")
+            try Environment.write("LC_MESSAGES", to: "C")
+            try Environment.write("LANG", to: "en_US.UTF-8")
+            withDependencies(mode: .live) {
+                #expect(Dependency(\.preferredLocales).wrappedValue == ["nl-NL", .fr, "en-US"])
+                #expect(Dependency(\.locale).wrappedValue == "nl-NL")
+            }
+        }
+
+        @Test
+        func `an environment that names no locale resolves English`() throws {
+            for name in ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"] {
+                try Environment.write(name, to: "C")
+            }
+            withDependencies(mode: .live) {
+                #expect(Dependency(\.preferredLocales).wrappedValue == [])
+                #expect(Dependency(\.locale).wrappedValue == .en)
+            }
         }
     }
 #endif
