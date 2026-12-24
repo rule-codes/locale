@@ -2,7 +2,7 @@
     import Benchmark
     import IETF_BCP_47
     import ISO_15924
-    import ISO_3166
+    import ISO_3166_1
     import ISO_639
     import Locale
     import Testing
@@ -12,7 +12,7 @@
         func `Locale.init(language:region:script:) from a language code stores its parts`() {
             let language = ISO.`639`.LanguageCode(alpha3: .eng)
             Self.record(
-                "Locale.init(language: ISO.`639`.LanguageCode, region: ISO.`3166`.Alpha2?, script: ISO.`15924`.Alpha4?)",
+                "Locale.init(language: ISO.`639`.LanguageCode, region: ISO.`3166`.`1`.Alpha2?, script: ISO.`15924`.Alpha4?)",
                 expected: 0
             ) {
                 Benchmark.consume(Locale(language: language, region: nil, script: nil))
@@ -22,7 +22,7 @@
         @Test
         func `Locale.init(language:region:script:) from an Alpha2 looks up its Alpha3`() {
             Self.record(
-                "Locale.init(language: ISO.`639`.Alpha2, region: ISO.`3166`.Alpha2?, script: ISO.`15924`.Alpha4?)",
+                "Locale.init(language: ISO.`639`.Alpha2, region: ISO.`3166`.`1`.Alpha2?, script: ISO.`15924`.Alpha4?)",
                 expected: 0
             ) {
                 Benchmark.consume(Locale(language: ISO.`639`.Alpha2.en, region: nil, script: nil))

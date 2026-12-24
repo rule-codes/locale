@@ -21,7 +21,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-639", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-3166", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-3166-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-15924", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
         .package(url: "https://github.com/rule-codes/environment", branch: "main"),
@@ -32,7 +32,7 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "ISO 639", package: "iso-639"),
-                .product(name: "ISO 3166", package: "iso-3166"),
+                .product(name: "ISO 3166-1", package: "iso-3166-1"),
                 .product(name: "ISO 15924", package: "iso-15924"),
             ]
         ),

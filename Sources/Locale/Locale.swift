@@ -1,19 +1,19 @@
 import IETF_BCP_47
 import ISO_15924
-import ISO_3166
+import ISO_3166_1
 import ISO_639
 
 @frozen public struct Locale: Equatable, Hashable {
 
     public let language: ISO.`639`.LanguageCode
 
-    public let region: ISO.`3166`.Alpha2?
+    public let region: ISO.`3166`.`1`.Alpha2?
 
     public let script: ISO.`15924`.Alpha4?
 
     public init(
         language: ISO.`639`.LanguageCode,
-        region: ISO.`3166`.Alpha2? = nil,
+        region: ISO.`3166`.`1`.Alpha2? = nil,
         script: ISO.`15924`.Alpha4? = nil
     ) {
         self.language = language
@@ -23,7 +23,7 @@ import ISO_639
 
     public init(
         language alpha2: ISO.`639`.Alpha2,
-        region: ISO.`3166`.Alpha2? = nil,
+        region: ISO.`3166`.`1`.Alpha2? = nil,
         script: ISO.`15924`.Alpha4? = nil
     ) {
         self.init(
@@ -51,7 +51,7 @@ extension Locale {
             }
         }
 
-        let region: ISO.`3166`.Alpha2?
+        let region: ISO.`3166`.`1`.Alpha2?
         switch tag.region {
         case .none:
             region = nil
