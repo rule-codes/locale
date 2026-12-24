@@ -7,6 +7,12 @@ extension Locale {
 
         case language(ISO.`639`.Error)
 
+        case unsupportedTag(IETF.BCP.`47`.Tag)
+
+        case unsupportedExtendedLanguages([String])
+
+        case unsupportedScript(String)
+
         case unsupportedRegion(String)
 
         case unsupportedVariants([String])

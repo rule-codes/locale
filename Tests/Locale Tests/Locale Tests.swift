@@ -52,6 +52,24 @@ extension `Locale Tests` {
             #expect(throws: Locale.Error.unsupportedRegion(String(text.suffix(2)))) { try Locale(tag) }
         }
 
+        @Test(arguments: ["x-private", "i-klingon", "zh-min-nan"])
+        func `a tag without a primary language is rejected`(text: String) throws {
+            let tag = try IETF.BCP.`47`.Tag(text)
+            #expect(throws: Locale.Error.unsupportedTag(tag)) { try Locale(tag) }
+        }
+
+        @Test
+        func `an extended language is rejected instead of dropped`() throws {
+            let tag = try IETF.BCP.`47`.Tag("zh-yue-HK")
+            #expect(throws: Locale.Error.unsupportedExtendedLanguages(["yue"])) { try Locale(tag) }
+        }
+
+        @Test
+        func `a script the table does not list is rejected`() throws {
+            let tag = try IETF.BCP.`47`.Tag("en-Xxxx")
+            #expect(throws: Locale.Error.unsupportedScript("Xxxx")) { try Locale(tag) }
+        }
+
         @Test
         func `variants are rejected instead of dropped`() throws {
             let tag = try IETF.BCP.`47`.Tag("de-DE-1901")

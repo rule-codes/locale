@@ -40,15 +40,34 @@ extension Locale {
 
         let language: ISO.`639`.LanguageCode
         switch tag.language {
-        case .iso639(let code):
+        case .none:
+            throw .unsupportedTag(tag)
+
+        case .some(.iso639(let code)):
             language = code
 
-        case .reserved(let code):
+        case .some(.other(let code)):
             do throws(ISO.`639`.Error) {
-                language = try ISO.`639`.LanguageCode(code)
+                language = try ISO.`639`.LanguageCode(code.value)
             } catch {
                 throw .language(error)
             }
+        }
+
+        guard tag.extendedLanguages.isEmpty else {
+            throw .unsupportedExtendedLanguages(tag.extendedLanguages)
+        }
+
+        let script: ISO.`15924`.Alpha4?
+        switch tag.script {
+        case .none:
+            script = nil
+
+        case .some(.iso15924(let code)):
+            script = code
+
+        case .some(.other(let code)):
+            throw .unsupportedScript(code.value)
         }
 
         let region: ISO.`3166`.`1`.Alpha2?
@@ -56,17 +75,17 @@ extension Locale {
         case .none:
             region = nil
 
-        case .alpha2(let alpha2):
+        case .some(.alpha2(let alpha2)):
             region = alpha2
 
-        case .numeric(let numeric):
+        case .some(.numeric(let numeric)):
             throw .unsupportedRegion(numeric.value)
 
-        case .area(let area):
+        case .some(.area(let area)):
             throw .unsupportedRegion(area.value)
 
-        case .reserved(let code):
-            throw .unsupportedRegion(code)
+        case .some(.other(let code)):
+            throw .unsupportedRegion(code.value)
         }
 
         guard tag.variants.isEmpty else {
@@ -80,7 +99,7 @@ extension Locale {
         }
 
         self.language = language
-        self.script = tag.script
+        self.script = script
         self.region = region
     }
 }
