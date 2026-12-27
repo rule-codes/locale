@@ -35,7 +35,7 @@
             guard !base.isEmpty, base != "C", base != "POSIX" else { return nil }
             let tag: IETF.BCP.`47`.Tag
             do throws(IETF.BCP.`47`.Error) {
-                tag = try IETF.BCP.`47`.Tag(String(base.map { $0 == "_" ? "-" : $0 }))
+                tag = try IETF.BCP.`47`.Tag(String(base.lazy.map { $0 == "_" ? "-" : $0 }))
             } catch {
                 return nil
             }
