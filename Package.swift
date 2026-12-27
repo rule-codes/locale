@@ -25,6 +25,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-15924", branch: "main"),
         .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
         .package(url: "https://github.com/rule-codes/environment", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -59,7 +60,8 @@ let package = Package(
         .testTarget(
             name: "Locale Tests",
             dependencies: [
-                .target(name: "Locale")
+                .target(name: "Locale"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

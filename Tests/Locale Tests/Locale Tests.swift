@@ -1,4 +1,5 @@
 import Locale
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 import struct Foundation.Data
@@ -41,9 +42,15 @@ extension `Locale Tests` {
         }
 
         @Test
-        func `a numeric region is rejected instead of dropped`() throws {
-            let tag = try IETF.BCP.`47`.Tag("es-419")
-            #expect(throws: Locale.Error.unsupportedRegion("419")) { try Locale(tag) }
+        func `a language the table does not list is rejected`() throws {
+            let tag = try IETF.BCP.`47`.Tag("xx")
+            #expect(throws: Locale.Error.language(.invalidAlpha2Code("xx"))) { try Locale(tag) }
+        }
+
+        @Test(arguments: ["419", "840", "999"])
+        func `a numeric region is rejected instead of dropped`(region: String) throws {
+            let tag = try IETF.BCP.`47`.Tag("es-\(region)")
+            #expect(throws: Locale.Error.unsupportedRegion(region)) { try Locale(tag) }
         }
 
         @Test(arguments: ["en-DG", "sq-XK"])
@@ -76,10 +83,17 @@ extension `Locale Tests` {
             #expect(throws: Locale.Error.unsupportedVariants(["1901"])) { try Locale(tag) }
         }
 
-        @Test(arguments: ["en-US-u-ca-gregory", "en-x-private"])
-        func `extensions and private use are rejected instead of dropped`(tag: String) throws {
-            let tag = try IETF.BCP.`47`.Tag(tag)
-            #expect(throws: Locale.Error.self) { try Locale(tag) }
+        @Test
+        func `an extension is rejected instead of dropped`() throws {
+            let tag = try IETF.BCP.`47`.Tag("en-US-u-ca-gregory")
+            #expect(tag.extensions.count == 1)
+            #expect(throws: Locale.Error.unsupportedExtensions(tag.extensions)) { try Locale(tag) }
+        }
+
+        @Test
+        func `private use is rejected instead of dropped`() throws {
+            let tag = try IETF.BCP.`47`.Tag("en-x-private")
+            #expect(throws: Locale.Error.unsupportedPrivateUse(["private"])) { try Locale(tag) }
         }
 
         @Test
@@ -95,5 +109,21 @@ extension `Locale Tests` {
                 try JSONDecoder().decode(Locale.self, from: Data(#""not a tag!""#.utf8))
             }
         }
+
+        #if os(macOS) || os(Linux) || os(Windows)
+            @Test(.hang)
+            func `a literal that is no language tag stops the program`() async {
+                await #expect(processExitsWith: .failure) {
+                    _ = Locale(stringLiteral: "not a tag!")
+                }
+            }
+
+            @Test(.hang)
+            func `a literal with a part that a locale cannot carry stops the program`() async {
+                await #expect(processExitsWith: .failure) {
+                    _ = Locale(stringLiteral: "es-419")
+                }
+            }
+        #endif
     }
 }

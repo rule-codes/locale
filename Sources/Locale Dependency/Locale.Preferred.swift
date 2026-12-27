@@ -31,12 +31,11 @@
 
     extension Locale {
         fileprivate init?(posix name: Substring) {
-            let end = name.firstIndex(where: { $0 == "." || $0 == "@" }) ?? name.endIndex
-            let base = name[..<end]
+            let base = name.prefix { $0 != "." && $0 != "@" }
             guard !base.isEmpty, base != "C", base != "POSIX" else { return nil }
             let tag: IETF.BCP.`47`.Tag
             do throws(IETF.BCP.`47`.Error) {
-                tag = try IETF.BCP.`47`.Tag(base.replacing("_", with: "-"))
+                tag = try IETF.BCP.`47`.Tag(String(base.map { $0 == "_" ? "-" : $0 }))
             } catch {
                 return nil
             }

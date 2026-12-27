@@ -67,7 +67,7 @@
 
         @Test
         func `the preferred locales are read from the environment, in order and once each`() throws {
-            try Environment.write("LANGUAGE", to: "nl_NL.UTF-8:C:POSIX::not a tag:fr@euro:nl_NL")
+            try Environment.write("LANGUAGE", to: "nl_NL.UTF-8:C:POSIX::not a tag:es_419:fr@euro:nl_NL")
             try Environment.write("LC_ALL", to: "fr")
             try Environment.write("LC_MESSAGES", to: "C")
             try Environment.write("LANG", to: "en_US.UTF-8")
@@ -85,6 +85,18 @@
             withDependencies(mode: .live) {
                 #expect(Dependency(\.preferredLocales).wrappedValue == [])
                 #expect(Dependency(\.locale).wrappedValue == .en)
+            }
+        }
+
+        @Test
+        func `variables that are not set are passed over`() throws {
+            for name in ["LANGUAGE", "LC_ALL", "LC_MESSAGES"] {
+                try Environment.write.unset(name)
+            }
+            try Environment.write("LANG", to: "pt_BR.UTF-8")
+            withDependencies(mode: .live) {
+                #expect(Dependency(\.preferredLocales).wrappedValue == ["pt-BR"])
+                #expect(Dependency(\.locale).wrappedValue == "pt-BR")
             }
         }
     }
