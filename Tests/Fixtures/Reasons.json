@@ -1,0 +1,44 @@
+[
+  {
+    "place": "Sources/Locale Dependency/Dependency.Values.swift locale call",
+    "digest": "3d5491e4791571e6-52be65ed1d4cb3f3",
+    "claim": "safe",
+    "reason": "The one stop beneath is for a default that reads its own key. liveValue, testValue and previewValue of Locale.Key in this package take the first of Locale.Preferred.liveValue, called directly, or the constant Locale.en and read no dependency value, so no read of this key can come back to itself.",
+    "writer": 10044
+  },
+  {
+    "place": "Sources/Locale Dependency/Dependency.Values.swift locale call",
+    "digest": "955e5e594e100841-52be65ed1d4cb3f3",
+    "claim": "safe",
+    "reason": "The one stop beneath is for a default that reads its own key. liveValue, testValue and previewValue of Locale.Key in this package take the first of Locale.Preferred.liveValue, called directly, or the constant Locale.en and read no dependency value, so no read of this key can come back to itself.",
+    "writer": 10044
+  },
+  {
+    "place": "Sources/Locale Dependency/Dependency.Values.swift preferredLocales call",
+    "digest": "6dc189c74255e067-52be65ed1d4cb3f3",
+    "claim": "safe",
+    "reason": "The one stop beneath is for a default that reads its own key. liveValue, testValue and previewValue of Locale.Preferred in this package read variables of the process or give the constant Locale.en and read no dependency value, so no read of this key can come back to itself.",
+    "writer": 10044
+  },
+  {
+    "place": "Sources/Locale Dependency/Dependency.Values.swift preferredLocales call",
+    "digest": "34ac5b76ff61145e-52be65ed1d4cb3f3",
+    "claim": "safe",
+    "reason": "The one stop beneath is for a default that reads its own key. liveValue, testValue and previewValue of Locale.Preferred in this package read variables of the process or give the constant Locale.en and read no dependency value, so no read of this key can come back to itself.",
+    "writer": 10044
+  },
+  {
+    "place": "Sources/Locale/Locale.swift init precondition",
+    "digest": "e10af50f1582dd26-581865f89076021a",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral fixes this initializer: it can neither throw nor return nothing. The program stops where the literal is no language tag. Text that is no literal goes through init(_:) of a parsed tag, which throws. The exit test 'a literal that is no language tag stops the program' holds it.",
+    "writer": 10044
+  },
+  {
+    "place": "Sources/Locale/Locale.swift init precondition",
+    "digest": "b8a506ef766be2ba-581865f89076021a",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral fixes this initializer: it can neither throw nor return nothing. The program stops where the literal is a tag with a part that a locale cannot carry, such as a numeric region. Text that is no literal goes through init(_:) of a parsed tag, which throws. The exit test 'a literal with a part that a locale cannot carry stops the program' holds it.",
+    "writer": 10044
+  }
+]
