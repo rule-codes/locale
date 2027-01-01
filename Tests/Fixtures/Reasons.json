@@ -1,31 +1,31 @@
 [
   {
     "place": "Sources/Locale Dependency/Dependency.Values.swift locale call",
-    "digest": "3d5491e4791571e6-52be65ed1d4cb3f3",
+    "digest": "1c73c3cabda45785-52be65ed1d4cb3f3",
     "claim": "safe",
     "reason": "The one stop beneath is for a default that reads its own key. liveValue, testValue and previewValue of Locale.Key in this package take the first of Locale.Preferred.liveValue, called directly, or the constant Locale.en and read no dependency value, so no read of this key can come back to itself.",
-    "writer": 10044
+    "writer": 11723
   },
   {
     "place": "Sources/Locale Dependency/Dependency.Values.swift locale call",
-    "digest": "955e5e594e100841-52be65ed1d4cb3f3",
+    "digest": "527e23ac52cb0878-52be65ed1d4cb3f3",
     "claim": "safe",
     "reason": "The one stop beneath is for a default that reads its own key. liveValue, testValue and previewValue of Locale.Key in this package take the first of Locale.Preferred.liveValue, called directly, or the constant Locale.en and read no dependency value, so no read of this key can come back to itself.",
-    "writer": 10044
+    "writer": 11723
   },
   {
     "place": "Sources/Locale Dependency/Dependency.Values.swift preferredLocales call",
-    "digest": "6dc189c74255e067-52be65ed1d4cb3f3",
+    "digest": "4f9930c56b6edf5a-52be65ed1d4cb3f3",
     "claim": "safe",
     "reason": "The one stop beneath is for a default that reads its own key. liveValue, testValue and previewValue of Locale.Preferred in this package read variables of the process or give the constant Locale.en and read no dependency value, so no read of this key can come back to itself.",
-    "writer": 10044
+    "writer": 11723
   },
   {
     "place": "Sources/Locale Dependency/Dependency.Values.swift preferredLocales call",
-    "digest": "34ac5b76ff61145e-52be65ed1d4cb3f3",
+    "digest": "cb747a91bff34176-52be65ed1d4cb3f3",
     "claim": "safe",
     "reason": "The one stop beneath is for a default that reads its own key. liveValue, testValue and previewValue of Locale.Preferred in this package read variables of the process or give the constant Locale.en and read no dependency value, so no read of this key can come back to itself.",
-    "writer": 10044
+    "writer": 11723
   },
   {
     "place": "Sources/Locale/Locale.swift init precondition",
