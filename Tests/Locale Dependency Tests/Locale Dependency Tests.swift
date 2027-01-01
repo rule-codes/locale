@@ -61,44 +61,52 @@
     }
 
     extension Locale.Dependency {
-        @Suite(.serialized) struct Live {}
+        @Suite struct Live {}
     }
 
-    extension Locale.Dependency.Live {
+    #if os(macOS) || os(Linux) || os(Windows)
+        extension Locale.Dependency.Live {
 
-        @Test
-        func `the preferred locales are read from the environment, in order and once each`() throws {
-            try Environment.write("LANGUAGE", to: "nl_NL.UTF-8:C:POSIX::not a tag:es_419:fr@euro:nl_NL")
-            try Environment.write("LC_ALL", to: "fr")
-            try Environment.write("LC_MESSAGES", to: "C")
-            try Environment.write("LANG", to: "en_US.UTF-8")
-            withDependencies(mode: .live) {
-                #expect(Dependency(\.preferredLocales).wrappedValue == ["nl-NL", .fr, "en-US"])
-                #expect(Dependency(\.locale).wrappedValue == "nl-NL")
+            @Test
+            func `the preferred locales are read from the environment, in order and once each`() async {
+                await #expect(processExitsWith: .success) {
+                    try Environment.write("LANGUAGE", to: "nl_NL.UTF-8:C:POSIX::not a tag:es_419:fr@euro:nl_NL")
+                    try Environment.write("LC_ALL", to: "fr")
+                    try Environment.write("LC_MESSAGES", to: "C")
+                    try Environment.write("LANG", to: "en_US.UTF-8")
+                    withDependencies(mode: .live) {
+                        #expect(Dependency(\.preferredLocales).wrappedValue == ["nl-NL", .fr, "en-US"])
+                        #expect(Dependency(\.locale).wrappedValue == "nl-NL")
+                    }
+                }
+            }
+
+            @Test
+            func `an environment that names no locale resolves English`() async {
+                await #expect(processExitsWith: .success) {
+                    for name in ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"] {
+                        try Environment.write(name, to: "C")
+                    }
+                    withDependencies(mode: .live) {
+                        #expect(Dependency(\.preferredLocales).wrappedValue == [])
+                        #expect(Dependency(\.locale).wrappedValue == .en)
+                    }
+                }
+            }
+
+            @Test
+            func `variables that are not set are passed over`() async {
+                await #expect(processExitsWith: .success) {
+                    for name in ["LANGUAGE", "LC_ALL", "LC_MESSAGES"] {
+                        try Environment.write.unset(name)
+                    }
+                    try Environment.write("LANG", to: "pt_BR.UTF-8")
+                    withDependencies(mode: .live) {
+                        #expect(Dependency(\.preferredLocales).wrappedValue == ["pt-BR"])
+                        #expect(Dependency(\.locale).wrappedValue == "pt-BR")
+                    }
+                }
             }
         }
-
-        @Test
-        func `an environment that names no locale resolves English`() throws {
-            for name in ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"] {
-                try Environment.write(name, to: "C")
-            }
-            withDependencies(mode: .live) {
-                #expect(Dependency(\.preferredLocales).wrappedValue == [])
-                #expect(Dependency(\.locale).wrappedValue == .en)
-            }
-        }
-
-        @Test
-        func `variables that are not set are passed over`() throws {
-            for name in ["LANGUAGE", "LC_ALL", "LC_MESSAGES"] {
-                try Environment.write.unset(name)
-            }
-            try Environment.write("LANG", to: "pt_BR.UTF-8")
-            withDependencies(mode: .live) {
-                #expect(Dependency(\.preferredLocales).wrappedValue == ["pt-BR"])
-                #expect(Dependency(\.locale).wrappedValue == "pt-BR")
-            }
-        }
-    }
+    #endif
 #endif
