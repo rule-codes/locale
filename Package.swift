@@ -54,6 +54,7 @@ let package = Package(
                 .target(name: "Locale Dependency"),
                 .product(name: "Environment", package: "environment", condition: .when(traits: ["Dependency"])),
                 .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependency"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Dependency"])),
             ],
             path: "Tests/Locale Dependency Tests"
         ),

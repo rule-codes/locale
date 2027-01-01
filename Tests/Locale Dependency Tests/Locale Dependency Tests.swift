@@ -3,10 +3,11 @@
     import Environment
     import Locale
     import Locale_Dependency
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Locale {
-        @Suite(.dependencies, .timeLimit(.minutes(1)))
+        @Suite(.dependencies, .hang)
         struct Dependency {
             @Suite struct Unit {}
         }
